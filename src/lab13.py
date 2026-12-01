@@ -1,22 +1,30 @@
-# -- Початок прикладу --
-#
-# def calculate_area(side_length):
-#   """
-#   Обчислює площу квадрата за довжиною його сторони.
-#
-#   Args:
-#     side_length: Довжина сторони квадрата.
-#
-#   Returns:
-#     Площа квадрата.
-#   """
-#   if side_length < 0:
-#     raise ValueError("Довжина сторони не може бути від'ємною.")
-#   return side_length * side_length
-#
-# -- Кінець прикладу --
+class Rectangle:
+    """Клас, що представляє прямокутник."""
 
+    def __init__(self, width, height):
+        """
+        Конструктор класу Rectangle.
 
-# Напишіть реалізацію вашої функції/класу тут
-# (відповідно до вашого варіанту)
-pass
+        Args:
+            width (int | float): Ширина прямокутника (має бути > 0).
+            height (int | float): Висота прямокутника (має бути > 0).
+
+        Raises:
+            ValueError: Якщо ширина або висота менші або дорівнюють нулю.
+        """
+        if width <= 0 or height <= 0:
+            raise ValueError("Ширина та висота прямокутника мають бути додатними числами.")
+        self.width = width
+        self.height = height
+
+    def get_area(self):
+        """Повертає площу прямокутника."""
+        return self.width * self.height
+
+    def get_perimeter(self):
+        """Повертає периметр прямокутника."""
+        return 2 * (self.width + self.height)
+
+    def is_square(self):
+        """Перевіряє, чи є прямокутник квадратом."""
+        return self.width == self.height
